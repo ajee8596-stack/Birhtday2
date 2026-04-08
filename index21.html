@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Salgirah Mubarak IRAM! (Bhabhi Edition)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4081;
+            --soft-peach: #fad0c4;
+            --dark-navy: #0d0d1a;
+            --gold: #ffd700;
+            --angry-red: #d32f2f;
+        }
+
+        body {
+            background-color: var(--dark-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Card Container (Perspectives) */
+        .card-container {
+            width: 85%;
+            max-width: 320px;
+            height: 480px;
+            perspective: 1200px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        /* Initial flipped state for the surprise */
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            padding: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- FRONT SIDE DESIGN (The "Naraz" Look) --- */
+        .front {
+            background: linear-gradient(135deg, #2c3e50 0%, #bdc3c7 100%);
+            color: #f0f0f0;
+        }
+
+        .angry-icon {
+            font-size: 5rem;
+            color: var(--angry-red);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(211, 47, 47, 0.5));
+        }
+
+        .naraz-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--angry-red);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .but-message {
+            margin-top: 15px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        .tap-surprise {
+            margin-top: 35px;
+            font-size: 0.8rem;
+            color: var(--angry-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: pulse 1s infinite;
+        }
+
+        /* --- BACK SIDE DESIGN (The Wish) --- */
+        .back {
+            background-color: #1a1a30;
+            transform: rotateY(180deg);
+            color: #fff;
+            padding: 30px;
+        }
+
+        .wishing-back {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin: 0 0 10px 0;
+        }
+
+        .message-back {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .signature-back {
+            font-weight: 600;
+            color: var(--gold);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-icon-back {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-top: 15px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-height: 500px) {
+            .card-container { height: 90vh; }
+            .naraz-text { font-size: 1.8rem; }
+            .angry-icon { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="narazCard" onclick="toggleCard()">
+            <div class="front">
+                <div class="angry-icon">😡💔</div>
+                <h1 class="naraz-text">Iram!</h1>
+                <p class="but-message">
+                    Abhi Tum Sy <b style="color: #ffcccc;">Naraz</b> Hoon...
+                </p>
+                <p class="tap-surprise">Click to see what happens 👇</p>
+            </div>
+
+            <div class="back">
+                <h3 class="wishing-back">Magar...!</h3>
+                <p class="message-back">
+                    Tera janam din toh mujhe yaad tha Iram! Wo wish karna tha.
+                    <br><br>
+                    Salgirah Mubarak Ho Meri Pyari Choti Nanad! Allah khush rakhe tumhein hamesha.
+                </p>
+                <p class="signature-back">Teri Bhabhi ❤️</p>
+                <div class="footer-icon-back">🎁✨</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        function toggleCard() {
+            const card = document.getElementById('narazCard');
+            card.classList.toggle('flipped');
+
+            if(card.classList.contains('flipped')) {
+                const duration = 2.5 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#ff4081', '#ffd700']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#ff4081', '#ffd700']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }
+        }
+    </script>
+</body>
+</html>
